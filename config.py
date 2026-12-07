@@ -130,6 +130,23 @@ EXCLUDED_DOMAIN_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+# "Plant" also means a factory / industrial facility (Plant Manager, Plant
+# Engineer, Anlagenbau ...). These are not botany roles, so reject them.
+INDUSTRIAL_PLANT_PATTERNS = re.compile(
+    r"(?:\bplant[- ](?:manager|engineer\w*|operator\w*|maintenance|controller|director|"
+    r"supervisor|superintendent|head|lead|operations?|management|manufacturing|"
+    r"construction|design|commissioning|technician|mechanic|electrician|safety|"
+    r"and equipment|& equipment|engineering|services?|projects?|production)\b|"
+    r"\b(?:power|chemical|process|production|manufacturing|industrial|nuclear|"
+    r"water|waste|sewage|treatment|processing|packaging|assembly|steel|cement|"
+    r"biogas|solar|recycling) plants?\b|"
+    r"\bplant\b.{0,25}\b(?:engineering|maintenance|manager|operator)\b|"
+    r"\bmanager\b.{0,15}\bplant\b|"
+    r"anlagen\w*|kraftwerk\w*|klärwerk\w*|werksleit\w*|betriebsleit\w*|"
+    r"produktionsleit\w*|maschinenführ\w*)",
+    re.IGNORECASE,
+)
+
 # ── Match scoring (share of portfolio skills mentioned in the posting) ───────
 SKILL_KEYWORDS = [
     "hydropon", "greenhouse", "gewächshaus", "plant", "pflanz", "microgreen",
@@ -161,7 +178,11 @@ def match_score(text: str) -> int:
 
 def is_relevant_title(title: str) -> bool:
     """True when the title has a domain keyword and no software/unrelated marker."""
-    return bool(DOMAIN_TITLE_KEYWORDS.search(title)) and not EXCLUDED_DOMAIN_PATTERNS.search(title)
+    return (
+        bool(DOMAIN_TITLE_KEYWORDS.search(title))
+        and not EXCLUDED_DOMAIN_PATTERNS.search(title)
+        and not INDUSTRIAL_PLANT_PATTERNS.search(title)
+    )
 
 
 def reset_dir(path: Path) -> Path:

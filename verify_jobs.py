@@ -941,7 +941,10 @@ state no requirement. Choose one of:
 - "partial_fit": adjacent (e.g. general lab assistant, agricultural technician,
   quality assurance with some food or plant content) where the candidate's skills
   clearly transfer.
-- "poor_fit": unrelated trade or field (landscaping labour, warehouse, software,
+- "poor_fit": "plant" in the INDUSTRIAL sense (plant manager, plant engineer,
+  plant operator, plant maintenance, power / chemical / production plant,
+  Anlagenbau, Anlagenführer, Werksleitung) is NOT botany: always poor_fit.
+  Also unrelated trade or field (landscaping labour, warehouse, software,
   clinical / medical lab only, manufacturing QA of non-food goods, sales).
 
 ## Output

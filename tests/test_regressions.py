@@ -114,6 +114,12 @@ class PortfolioTitleTests(TestCase):
             "Collaboration Manager",
             "Sales Manager Food",
             "QA Engineer",
+            "Plant Manager",
+            "Plant Engineer (m/w/d)",
+            "Plant Operator Food Production",
+            "Maintenance Manager Plant",
+            "Power Plant Technician",
+            "Anlagenführer Lebensmittel",
         ):
             with self.subTest(title=title):
                 self.assertFalse(is_relevant_title(title))
